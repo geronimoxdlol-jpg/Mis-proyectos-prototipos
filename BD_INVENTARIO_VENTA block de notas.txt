@@ -1,0 +1,127 @@
+create database BD_INVENTARIO_VENTA_FERRETERIA_2026;
+use BD_INVENTARIO_VENTA_FERRETERIA_2026;
+
+-- **********************************************************************************************************************
+-- se crea la tabla producto
+create table PRODUCTO(
+CODIGO int PRIMARY KEY NOT NULL,
+NOMBRE varchar(50) NOT NULL,
+PRECIO DECIMAL(10,2) NOT NULL,
+STOCK INT NOT NULL,
+STOCKMIN INT NOT NULL
+);
+
+-- se crea la tabla venta
+create table VENTA(
+ID_VENTA int primary key,	
+COD_PRODUCTO int not null,
+COD_CLIENTE varchar(8),
+NOM_PRODUCTO varchar(50) not null,
+DESCRIPCION varchar(500),
+CANTIDAD int not null,
+PRE_UNITARIO decimal(10,2) not null,
+PRE_TOTAL decimal(10,2) not null
+);
+
+-- SE CREA TABLA CLIENTE
+create table CLIENTE(
+DNI_Cliente VARCHAR(8) primary key,
+NOMBRE VARCHAR(50),
+APELLIDO VARCHAR(50),
+CORREO VARCHAR(100)	
+);
+
+-- **********************************************************************************************************************
+
+-- PROCEDURES PARA INSERTAR//ADICIONAR
+create procedure PRO_INSERTAR(
+CODIGO int,
+NOMBRE varchar(50),
+PRECIO DECIMAL(10,2),
+STOCK INT,
+STOCKMIN INT
+) insert into PRODUCTO values(CODIGO, NOMBRE, PRECIO, STOCK, STOCKMIN);
+call PRO_INSERTAR(10,"a",10,10,10);
+
+create procedure VENTA_INSERTAR(
+ID_VENT int,
+Cod_Produc int,
+cod_cliente varchar(8),
+NOM_PRODUC varchar(50),
+DESCRI varchar(500),
+CANT int,
+PRE_UNI decimal(10,2),
+PRE_TOTAL decimal(10,2)
+) insert into VENTA values(ID_VENT,Cod_Produc,cod_cliente,NOM_PRODUC,DESCRI,CANT,PRE_UNI,PRE_TOTAL);
+
+create procedure CLIENTE_INSERTAR(
+DNI VARCHAR(8),
+NOM_CLIENTE VARCHAR(50),
+APELLIDO_CLIENTE VARCHAR(50),
+CORREO_CLIENTE VARCHAR(100) 
+)INSERT INTO CLIENTE VALUES(DNI,NOM_CLIENTE,APELLIDO_CLIENTE,CORREO_CLIENTE);
+
+-- **********************************************************************************************************************
+
+-- PROCEDURES DE LISTAR STOCK,VENTAS,Cliente
+create procedure PRO_LISTAR()
+SELECT * FROM PRODUCTO;
+call PRO_LISTAR();
+
+
+
+create procedure VENTA_LISTAR()
+SELECT * FROM VENTA;
+call VENTA_LISTAR();
+
+create procedure CLIENTE_LISTAR()
+SELECT * FROM CLIENTE;
+call CLIENTE_LISTAR();
+
+-- **********************************************************************************************************************
+
+-- PROCEDURES PARA BUSCAR POR COD,venta por ID,cliente
+create procedure buscar_pro_cod(
+cod int
+)
+select * from PRODUCTO
+where cod=CODIGO;
+
+create procedure buscar_por_id_venta(
+id_vent int
+)
+select * from VENTA
+where id_vent=ID_VENTA;
+
+create procedure buscar_por_dni(
+dni varchar(8)
+)
+select * from CLIENTE
+where dni=DNI_Cliente;
+
+-- **********************************************************************************************************************
+
+-- obtener el id venta
+CREATE PROCEDURE id_venta_Actual()
+select max(ID_VENTA)+1 from VENTA;
+call id_venta_Actual();
+
+-- **********************************************************************************************************************
+
+-- PROCEDURES PARA MODIFICAR
+create procedure PRO_EDITAR(
+COD int,
+NOM varchar(50),
+PRE DECIMAL(10,2),
+STCK INT,
+STCKMIN INT
+) update PRODUCTO
+set NOMBRE = NOM, PRECIO = PRE, STOCK = STCK, STOCKMIN = STCKMIN
+where COD = CODIGO;
+
+-- PROCEDURE ELIMINAR STOCK
+
+create procedure PRO_ELIMINAR(
+cod int
+) delete from PRODUCTO where cod=CODIGO;
+
